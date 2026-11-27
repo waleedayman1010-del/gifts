@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lovely Gifts ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      display: grid; place-items: center; padding: 24px;
+      font-family: "Cairo", sans-serif; color: #633b4d;
+      background: radial-gradient(circle at 15% 15%, #fff7f8 0, transparent 32%),
+                  radial-gradient(circle at 85% 80%, #f8dce6 0, transparent 35%),
+                  linear-gradient(135deg, #fce9ef, #f7d5e1 55%, #fbeef2);
+    }
+    .glow { position: fixed; width: 280px; height: 280px; border-radius: 50%; background: #fff; filter: blur(90px); opacity: .45; pointer-events: none; }
+    .glow.one { top: -100px; right: -80px; }
+    .glow.two { bottom: -120px; left: -80px; }
+    .card {
+      width: min(100%, 470px); position: relative; z-index: 1;
+      padding: 42px 30px; text-align: center; border: 1px solid rgba(255,255,255,.8);
+      border-radius: 30px; background: rgba(255,255,255,.72);
+      box-shadow: 0 24px 70px rgba(142, 67, 96, .16);
+      backdrop-filter: blur(12px); animation: rise .8s ease both;
+    }
+    .brand { font-family: "Playfair Display", serif; font-size: clamp(30px, 8vw, 40px); color: #b34e75; margin: 0 0 8px; direction: ltr; }
+    .small-heart { color: #d66b91; font-size: 22px; margin-bottom: 12px; }
+    .subtitle { margin: 0 0 26px; color: #986b7c; font-size: 15px; }
+    .lock { font-size: 38px; margin: 8px 0 14px; }
+    label { display: block; margin-bottom: 10px; font-weight: 700; }
+    input {
+      width: 100%; padding: 15px 18px; border: 1px solid #edc3d2; border-radius: 15px;
+      background: #fffafd; outline: none; text-align: center; font: 600 17px "Cairo", sans-serif;
+      color: #633b4d; transition: .2s;
+    }
+    input:focus { border-color: #c75e86; box-shadow: 0 0 0 4px rgba(199,94,134,.12); }
+    button {
+      width: 100%; margin-top: 15px; padding: 14px; border: 0; border-radius: 15px;
+      background: linear-gradient(135deg, #c75e86, #a9436d); color: white;
+      font: 700 17px "Cairo", sans-serif; cursor: pointer; box-shadow: 0 10px 22px rgba(169,67,109,.22);
+      transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 13px 26px rgba(169,67,109,.28); }
+    .error { min-height: 25px; margin: 10px 0 0; color: #b8325e; font-size: 14px; }
+    #message { display: none; }
+    #message.show { display: block; animation: fade .9s ease both; }
+    .message-title { font-size: 25px; color: #b34e75; margin: 8px 0 18px; }
+    .letter {
+      padding: 23px 20px; border-radius: 20px; background: #fff8fb;
+      border: 1px solid #f3d5e0; line-height: 2.15; font-size: 17px;
+    }
+    .letter p { margin: 0 0 12px; }
+    .letter p:last-child { margin-bottom: 0; color: #b34e75; font-weight: 800; }
+    .hearts { margin-top: 20px; color: #d45d87; letter-spacing: 8px; font-size: 22px; }
+    .footer { margin-top: 24px; color: #b58a9a; font-size: 12px; }
+    .floating-heart { position: fixed; bottom: -35px; z-index: 0; color: rgba(190,79,120,.35); animation: floatUp linear forwards; pointer-events: none; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatUp { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+    @media (max-width: 420px) { .card { padding: 34px 22px; } .letter { font-size: 15px; padding: 19px 15px; } }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <main class="card">
+    <h1 class="brand">Lovely Gifts</h1>
+    <div class="small-heart">♡ ♥ ♡</div>
+    <section id="login">
+      <div class="lock">🎁</div>
+      <p class="subtitle">فيه حاجة صغيرة مستنياكي...</p>
+      <label for="password">اكتبي الباسورد علشان تفتحي هديتك</label>
+      <input id="password" type="password" placeholder="Password" autocomplete="off">
+      <button id="openBtn" type="button">افتحي هديتك ❤️</button>
+      <p class="error" id="error" aria-live="polite"></p>
+    </section>
+    <section id="message">
+      <div class="small-heart">♥ ♡ ♥</div>
+      <h2 class="message-title">رسالة مخصوص ليكي يا ريم</h2>
+      <div class="letter">
+        <p>بحبك أوي يا ريم ❤️</p>
+        <p>ومش عايزك تزعلي مني على الفترة اللي فاتت، علشان كنت عصبي معاكي، ومقدّرش كفاية إنك مريتي معايا بالفترة دي.</p>
+        <p>أنا بحبك أوي أوي أوي ❤️</p>
+      </div>
+      <div class="hearts">♥ ♥ ♥</div>
+    </section>
+    <div class="footer">Made with love · Lovely Gifts</div>
+  </main>
+  <script>
+    const passwordInput = document.getElementById("password");
+    const login = document.getElementById("login");
+    const message = document.getElementById("message");
+    const error = document.getElementById("error");
+
+    function openGift() {
+      if (passwordInput.value.trim().toLowerCase() === "love") {
+        login.style.display = "none";
+        message.classList.add("show");
+        createHearts();
+      } else {
+        error.textContent = "الباسورد مش صح، حاولي تاني ❤️";
+        passwordInput.focus();
+      }
+    }
+    document.getElementById("openBtn").addEventListener("click", openGift);
+    passwordInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") openGift();
+    });
+    function createHearts() {
+      const symbols = ["♥", "♡", "❤"];
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (14 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+        heart.style.animationDelay = (Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 12000);
+      }
+    }
+  </script>
+</body>
+</html>
